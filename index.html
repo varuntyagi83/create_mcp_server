@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Own MCP | AI Generalist Cohort</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --accent-coral: #ff6b6b;
+            --accent-mint: #4ecdc4;
+            --accent-gold: #ffd93d;
+            --accent-lavender: #a29bfe;
+            --accent-blue: #74b9ff;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #606070;
+            --gradient-1: linear-gradient(135deg, #ff6b6b 0%, #ffd93d 100%);
+            --gradient-2: linear-gradient(135deg, #4ecdc4 0%, #a29bfe 100%);
+            --gradient-3: linear-gradient(135deg, #74b9ff 0%, #a29bfe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-slide-count {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent-coral);
+            border-color: var(--accent-coral);
+        }
+
+        /* Slide Container */
+        .slide {
+            min-height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            z-index: 10;
+        }
+
+        /* Background Effects */
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .bg-orb-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-coral);
+            top: -150px;
+            right: -150px;
+        }
+
+        .bg-orb-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-mint);
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .bg-orb-3 {
+            width: 450px;
+            height: 450px;
+            background: var(--accent-lavender);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        /* Title Slide */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 100px;
+            font-size: 0.875rem;
+            color: var(--accent-coral);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-coral);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-title .gradient {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .meta-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .meta-icon.coral { background: rgba(255, 107, 107, 0.15); }
+        .meta-icon.mint { background: rgba(78, 205, 196, 0.15); }
+        .meta-icon.gold { background: rgba(255, 217, 61, 0.15); }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Headers */
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-coral);
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.75rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,255,255,0.1);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-icon.coral { background: rgba(255, 107, 107, 0.15); }
+        .card-icon.mint { background: rgba(78, 205, 196, 0.15); }
+        .card-icon.gold { background: rgba(255, 217, 61, 0.15); }
+        .card-icon.lavender { background: rgba(162, 155, 254, 0.15); }
+        .card-icon.blue { background: rgba(116, 185, 255, 0.15); }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        /* Download Cards */
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .download-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .download-card:hover {
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-3px);
+        }
+
+        .download-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .download-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .download-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+        }
+
+        .download-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .download-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 10px;
+            color: var(--bg-primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.25);
+        }
+
+        .download-btn.secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .download-btn.secondary:hover {
+            border-color: var(--accent-mint);
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.15);
+        }
+
+        .download-links {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* Analogy Section */
+        .analogy-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .analogy-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .analogy-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 350px;
+        }
+
+        .adapter-box {
+            width: 160px;
+            height: 160px;
+            background: var(--bg-card);
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 2px solid rgba(255,255,255,0.1);
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 20px 80px rgba(78, 205, 196, 0.2);
+        }
+
+        .adapter-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .connection-line {
+            position: absolute;
+            height: 3px;
+            background: var(--gradient-2);
+            animation: flowPulse 2s infinite;
+        }
+
+        .connection-line.left {
+            left: 0;
+            width: calc(50% - 90px);
+            top: 50%;
+        }
+
+        .connection-line.right {
+            right: 0;
+            width: calc(50% - 90px);
+            top: 50%;
+        }
+
+        @keyframes flowPulse {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        .device-icon {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--bg-card);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .device-icon.ai-1 { left: 0; top: 20%; }
+        .device-icon.ai-2 { left: 0; top: 50%; transform: translateY(-50%); }
+        .device-icon.ai-3 { left: 0; bottom: 20%; }
+        .device-icon.tool-1 { right: 0; top: 20%; }
+        .device-icon.tool-2 { right: 0; top: 50%; transform: translateY(-50%); }
+        .device-icon.tool-3 { right: 0; bottom: 20%; }
+
+        /* Step Cards */
+        .instruction-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 1.25rem;
+        }
+
+        .instruction-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .instruction-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--bg-primary);
+        }
+
+        .instruction-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .instruction-content {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .instruction-content strong {
+            color: var(--text-primary);
+        }
+
+        /* Code Block */
+        .code-container {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-top: 1rem;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.875rem 1.25rem;
+            background: rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .code-dots {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .code-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .code-dot.red { background: #ff5f56; }
+        .code-dot.yellow { background: #ffbd2e; }
+        .code-dot.green { background: #27ca40; }
+
+        .code-filename {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .code-copy {
+            margin-left: auto;
+            padding: 0.4rem 0.75rem;
+            background: rgba(255,255,255,0.05);
+            border: none;
+            border-radius: 6px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .code-copy:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-primary);
+        }
+
+        .code-block {
+            padding: 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.75;
+            overflow-x: auto;
+        }
+
+        .code-block .comment { color: #6a737d; }
+        .code-block .keyword { color: var(--accent-coral); }
+        .code-block .string { color: var(--accent-mint); }
+        .code-block .function { color: var(--accent-gold); }
+        .code-block .variable { color: var(--accent-lavender); }
+        .code-block .number { color: var(--accent-blue); }
+
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.875rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: rgba(78, 205, 196, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-mint);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+
+        .check-content strong {
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .check-content span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Tip Box */
+        .tip-box {
+            background: rgba(255, 217, 61, 0.08);
+            border: 1px solid rgba(255, 217, 61, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .tip-box .tip-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .tip-box .tip-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .tip-box .tip-content strong {
+            color: var(--accent-gold);
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: rgba(255, 107, 107, 0.08);
+            border: 1px solid rgba(255, 107, 107, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .warning-box .warning-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .warning-box .warning-content strong {
+            color: var(--accent-coral);
+        }
+
+        /* File Path Display */
+        .file-path {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-mint);
+            margin: 0.5rem 0;
+            border: 1px solid rgba(78, 205, 196, 0.2);
+        }
+
+        /* Steps List */
+        .steps-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .steps-list li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .steps-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-coral);
+        }
+
+        .steps-list li strong {
+            color: var(--text-primary);
+        }
+
+        /* Resource Links */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 1.1rem 1.25rem;
+            background: var(--bg-card);
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            border-color: var(--accent-coral);
+            transform: translateY(-2px);
+        }
+
+        .resource-link span:first-child {
+            font-size: 1.35rem;
+        }
+
+        .resource-link strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .resource-link p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        /* Progress indicator on scroll */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 4.5rem 1.25rem;
+            }
+            
+            .nav {
+                padding: 0.75rem 1.25rem;
+            }
+
+            .instruction-card {
+                padding: 1.5rem;
+            }
+
+            .download-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Inline code */
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-secondary);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.875em;
+            color: var(--accent-mint);
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-logo">MCP Workshop</div>
+        <div class="nav-slide-count"><span id="currentSlide">1</span> / <span id="totalSlides">12</span></div>
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn">↑</button>
+            <button class="nav-btn" id="nextBtn">↓</button>
+        </div>
+    </nav>
+
+    <!-- Slide 1: Title -->
+    <section class="slide" id="slide-0">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <div class="hero-badge">AI Generalist Cohort</div>
+            <h1 class="hero-title">
+                Build Your Own<br>
+                <span class="gradient">MCP Server</span>
+            </h1>
+            <p class="hero-subtitle">
+                A step-by-step beginner's guide to creating Model Context Protocol servers — no prior experience needed!
+            </p>
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <div class="meta-icon coral">🎯</div>
+                    <span>Beginner Friendly</span>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon mint">⏱️</div>
+                    <span>45 Min Workshop</span>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-icon gold">🛠️</div>
+                    <span>Hands-On Building</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 2: The Problem -->
+    <section class="slide" id="slide-1">
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">01 / THE PROBLEM</span>
+            <h2 class="section-title">AI Models Are Smart,<br>But <span style="color: var(--accent-coral)">Isolated</span></h2>
+            <p class="section-subtitle">
+                Think of AI like a brilliant consultant locked in a room with no phone, no computer, and no access to your company's data.
+            </p>
+            <div class="card-grid">
+                <div class="card fade-in">
+                    <div class="card-icon coral">🔒</div>
+                    <h3 class="card-title">No Real-Time Data</h3>
+                    <p class="card-desc">Can't check your calendar, read your emails, or access live databases</p>
+                </div>
+                <div class="card fade-in stagger-1">
+                    <div class="card-icon mint">🔧</div>
+                    <h3 class="card-title">No Tool Access</h3>
+                    <p class="card-desc">Can't run code, execute commands, or interact with your apps directly</p>
+                </div>
+                <div class="card fade-in stagger-2">
+                    <div class="card-icon gold">🏢</div>
+                    <h3 class="card-title">No Context</h3>
+                    <p class="card-desc">Doesn't know your company's docs, processes, or internal knowledge</p>
+                </div>
+            </div>
+            <div class="tip-box fade-in stagger-3">
+                <span class="tip-icon">💡</span>
+                <div class="tip-content">
+                    <strong>The Solution?</strong> We need a way to connect AI to the outside world — and that's exactly what MCP does!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: The Analogy -->
+    <section class="slide" id="slide-2">
+        <div class="bg-orb bg-orb-1" style="top: auto; bottom: -200px; right: auto; left: -200px;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">02 / THE ANALOGY</span>
+            <h2 class="section-title">MCP = Universal<br><span style="color: var(--accent-mint)">Power Adapter</span></h2>
+            <div class="analogy-container">
+                <div>
+                    <p class="section-subtitle" style="margin-bottom: 2rem; max-width: 100%;">
+                        Think about traveling internationally. Different countries have different plugs. With a <strong style="color: var(--accent-mint)">universal adapter</strong>, all your devices just work!
+                    </p>
+                    <div class="card" style="background: rgba(255, 107, 107, 0.05); border-color: rgba(255, 107, 107, 0.2);">
+                        <h3 class="card-title" style="color: var(--accent-coral);">❌ Without MCP</h3>
+                        <p class="card-desc">Every AI + Tool combo needs custom code.<br>10 AIs × 10 tools = <strong>100 custom integrations!</strong></p>
+                    </div>
+                    <div class="card" style="margin-top: 1rem; background: rgba(78, 205, 196, 0.05); border-color: rgba(78, 205, 196, 0.2);">
+                        <h3 class="card-title" style="color: var(--accent-mint);">✅ With MCP</h3>
+                        <p class="card-desc">One standard protocol for everyone.<br>10 AIs + 10 servers = <strong>only 20 implementations!</strong></p>
+                    </div>
+                </div>
+                <div class="analogy-visual">
+                    <div class="connection-line left"></div>
+                    <div class="connection-line right"></div>
+                    <div class="device-icon ai-1">🤖</div>
+                    <div class="device-icon ai-2">🧠</div>
+                    <div class="device-icon ai-3">💬</div>
+                    <div class="adapter-box">
+                        🔌
+                        <span class="adapter-label">MCP</span>
+                    </div>
+                    <div class="device-icon tool-1">📊</div>
+                    <div class="device-icon tool-2">📁</div>
+                    <div class="device-icon tool-3">🌐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: What is MCP -->
+    <section class="slide" id="slide-3">
+        <div class="bg-orb bg-orb-2" style="bottom: auto; top: -100px; left: auto; right: -100px;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">03 / UNDERSTANDING MCP</span>
+            <h2 class="section-title">What Can MCP<br><span style="color: var(--accent-lavender)">Actually Do?</span></h2>
+            <p class="section-subtitle">
+                MCP gives AI four superpowers. Think of them as different ways AI can interact with the outside world:
+            </p>
+            <div class="card-grid">
+                <div class="card fade-in">
+                    <div class="card-icon coral">🔧</div>
+                    <h3 class="card-title">Tools</h3>
+                    <p class="card-desc"><strong>Actions</strong> the AI can perform. Like "send an email", "create a task", or "search the database". The AI decides when to use them.</p>
+                </div>
+                <div class="card fade-in stagger-1">
+                    <div class="card-icon mint">📚</div>
+                    <h3 class="card-title">Resources</h3>
+                    <p class="card-desc"><strong>Data</strong> the AI can read. Like files, database records, or API responses. Think of it as giving AI read access to your stuff.</p>
+                </div>
+                <div class="card fade-in stagger-2">
+                    <div class="card-icon gold">📝</div>
+                    <h3 class="card-title">Prompts</h3>
+                    <p class="card-desc"><strong>Templates</strong> for common tasks. Pre-built instructions that help users get consistent, high-quality outputs.</p>
+                </div>
+                <div class="card fade-in stagger-3">
+                    <div class="card-icon lavender">🔄</div>
+                    <h3 class="card-title">Sampling</h3>
+                    <p class="card-desc"><strong>Reverse requests</strong> where the server asks the AI to think about something. Advanced feature for complex workflows.</p>
+                </div>
+            </div>
+            <div class="tip-box fade-in stagger-4">
+                <span class="tip-icon">🎯</span>
+                <div class="tip-content">
+                    <strong>Today's focus:</strong> We'll build a server with <strong>Tools</strong> — the most common and powerful feature. Once you understand tools, the rest is easy!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: What You'll Need - Downloads -->
+    <section class="slide" id="slide-4">
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">04 / SETUP</span>
+            <h2 class="section-title">Download &<br><span style="color: var(--accent-coral)">Install These Tools</span></h2>
+            <p class="section-subtitle">
+                Before we start coding, let's get your computer ready. Install these three things:
+            </p>
+            <div class="download-grid">
+                <div class="download-card fade-in">
+                    <div class="download-header">
+                        <div class="download-icon" style="background: rgba(78, 205, 196, 0.15);">🐍</div>
+                        <div>
+                            <div class="download-title">Python 3.10+</div>
+                            <div class="download-subtitle">The programming language</div>
+                        </div>
+                    </div>
+                    <p class="download-desc">Python is one of the easiest languages to learn. We'll use it to build our MCP server.</p>
+                    <div class="download-links">
+                        <a href="https://www.python.org/downloads/" target="_blank" class="download-btn">Download Python →</a>
+                    </div>
+                </div>
+                <div class="download-card fade-in stagger-1">
+                    <div class="download-header">
+                        <div class="download-icon" style="background: rgba(116, 185, 255, 0.15);">💻</div>
+                        <div>
+                            <div class="download-title">VS Code or Cursor</div>
+                            <div class="download-subtitle">Code editor</div>
+                        </div>
+                    </div>
+                    <p class="download-desc">A code editor where you'll write your MCP server. Both are free and beginner-friendly.</p>
+                    <div class="download-links">
+                        <a href="https://code.visualstudio.com/download" target="_blank" class="download-btn">VS Code →</a>
+                        <a href="https://cursor.com/" target="_blank" class="download-btn secondary">Cursor →</a>
+                    </div>
+                </div>
+                <div class="download-card fade-in stagger-2">
+                    <div class="download-header">
+                        <div class="download-icon" style="background: rgba(255, 107, 107, 0.15);">🤖</div>
+                        <div>
+                            <div class="download-title">Claude Desktop</div>
+                            <div class="download-subtitle">AI app with MCP support</div>
+                        </div>
+                    </div>
+                    <p class="download-desc">The Claude desktop app lets you test your MCP server. It's how Claude will "talk" to your code.</p>
+                    <div class="download-links">
+                        <a href="https://claude.ai/download" target="_blank" class="download-btn">Download Claude →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-box fade-in stagger-3">
+                <span class="tip-icon">⏱️</span>
+                <div class="tip-content">
+                    <strong>Installation time:</strong> About 10-15 minutes total. If you already have Python installed, you can check by opening Terminal (Mac) or Command Prompt (Windows) and typing <code>python --version</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Open Terminal -->
+    <section class="slide" id="slide-5">
+        <div class="bg-orb bg-orb-1" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">05 / STEP 1</span>
+            <h2 class="section-title">Open Your<br><span style="color: var(--accent-mint)">Terminal / Command Line</span></h2>
+            <p class="section-subtitle">
+                The terminal is where we'll run commands to set up our project. Here's how to open it:
+            </p>
+            <div class="two-col">
+                <div>
+                    <div class="instruction-card fade-in">
+                        <div class="instruction-header">
+                            <div class="instruction-number">🍎</div>
+                            <div class="instruction-title">On Mac</div>
+                        </div>
+                        <div class="instruction-content">
+                            <ol class="steps-list">
+                                <li>Press <strong>⌘ Command + Space</strong> to open Spotlight</li>
+                                <li>Type <strong>"Terminal"</strong> and press Enter</li>
+                                <li>A black/white window will open — that's your terminal!</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="instruction-card fade-in stagger-1">
+                        <div class="instruction-header">
+                            <div class="instruction-number">🪟</div>
+                            <div class="instruction-title">On Windows</div>
+                        </div>
+                        <div class="instruction-content">
+                            <ol class="steps-list">
+                                <li>Press <strong>Windows key + R</strong> to open Run</li>
+                                <li>Type <strong>"cmd"</strong> and press Enter</li>
+                                <li>Or search for <strong>"Command Prompt"</strong> in Start menu</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-container fade-in stagger-2">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-filename">Terminal</span>
+                        </div>
+                        <div class="code-block">
+<span class="comment"># Check if Python is installed</span>
+python --version
+
+<span class="comment"># You should see something like:</span>
+<span class="string">Python 3.11.4</span>
+
+<span class="comment"># If you see an error, try:</span>
+python3 --version
+                        </div>
+                    </div>
+                    <div class="warning-box fade-in stagger-3">
+                        <span style="font-size: 1.25rem;">⚠️</span>
+                        <div class="warning-content">
+                            <strong>Got an error?</strong> If you see "command not found", Python isn't installed properly. Go back to the previous slide and download Python first.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7: Create Project Folder -->
+    <section class="slide" id="slide-6">
+        <div class="bg-orb bg-orb-2" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">06 / STEP 2</span>
+            <h2 class="section-title">Create Your<br><span style="color: var(--accent-gold)">Project Folder</span></h2>
+            <p class="section-subtitle">
+                Let's create a folder for our MCP server and set it up properly. Copy and paste these commands one by one:
+            </p>
+            <div class="instruction-card fade-in">
+                <div class="instruction-header">
+                    <div class="instruction-number">1</div>
+                    <div class="instruction-title">Create and enter the folder</div>
+                </div>
+                <div class="code-container" style="margin-top: 0;">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="code-dot red"></div>
+                            <div class="code-dot yellow"></div>
+                            <div class="code-dot green"></div>
+                        </div>
+                        <span class="code-filename">Terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-block">
+<span class="comment"># Create a new folder called "my-mcp-server"</span>
+mkdir my-mcp-server
+
+<span class="comment"># Go into that folder</span>
+cd my-mcp-server
+                    </div>
+                </div>
+            </div>
+            <div class="instruction-card fade-in stagger-1">
+                <div class="instruction-header">
+                    <div class="instruction-number">2</div>
+                    <div class="instruction-title">Install the MCP Python package</div>
+                </div>
+                <div class="code-container" style="margin-top: 0;">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="code-dot red"></div>
+                            <div class="code-dot yellow"></div>
+                            <div class="code-dot green"></div>
+                        </div>
+                        <span class="code-filename">Terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-block">
+<span class="comment"># Install the MCP SDK (this gives us the tools to build MCP servers)</span>
+pip install mcp
+
+<span class="comment"># On Mac, you might need to use pip3 instead:</span>
+pip3 install mcp
+                    </div>
+                </div>
+            </div>
+            <div class="tip-box fade-in stagger-2">
+                <span class="tip-icon">📁</span>
+                <div class="tip-content">
+                    <strong>Where is my folder?</strong> By default, it's in your home directory. On Mac: <code>/Users/yourname/my-mcp-server</code> On Windows: <code>C:\Users\yourname\my-mcp-server</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 8: Create the Server File -->
+    <section class="slide" id="slide-7">
+        <div class="bg-orb bg-orb-3" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">07 / STEP 3</span>
+            <h2 class="section-title">Create Your<br><span style="color: var(--accent-coral)">Server File</span></h2>
+            <p class="section-subtitle">
+                Now let's open VS Code / Cursor and create our Python file:
+            </p>
+            <div class="two-col">
+                <div>
+                    <div class="instruction-card fade-in">
+                        <div class="instruction-header">
+                            <div class="instruction-number">1</div>
+                            <div class="instruction-title">Open the folder in your editor</div>
+                        </div>
+                        <div class="instruction-content">
+                            <ol class="steps-list">
+                                <li>Open <strong>VS Code</strong> or <strong>Cursor</strong></li>
+                                <li>Click <strong>File → Open Folder</strong></li>
+                                <li>Navigate to and select <strong>my-mcp-server</strong></li>
+                                <li>Click <strong>Open</strong></li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="instruction-card fade-in stagger-1">
+                        <div class="instruction-header">
+                            <div class="instruction-number">2</div>
+                            <div class="instruction-title">Create a new file</div>
+                        </div>
+                        <div class="instruction-content">
+                            <ol class="steps-list">
+                                <li>Click <strong>File → New File</strong> (or press Ctrl/⌘ + N)</li>
+                                <li>Click <strong>File → Save As</strong> (or press Ctrl/⌘ + S)</li>
+                                <li>Name the file: <strong>server.py</strong></li>
+                                <li>Make sure to save it inside the <strong>my-mcp-server</strong> folder</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card fade-in stagger-2" style="text-align: center; padding: 3rem;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">📄</div>
+                        <h3 class="card-title">Your file structure</h3>
+                        <div class="file-path" style="display: block; text-align: left; margin-top: 1.5rem;">
+                            📁 my-mcp-server/<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;└── 🐍 server.py
+                        </div>
+                    </div>
+                    <div class="tip-box fade-in stagger-3">
+                        <span class="tip-icon">⌨️</span>
+                        <div class="tip-content">
+                            <strong>Quick tip:</strong> In VS Code, you can also right-click in the file explorer panel and select "New File" to create server.py
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 9: Write the Code -->
+    <section class="slide" id="slide-8">
+        <div class="bg-orb bg-orb-1" style="opacity: 0.15;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">08 / STEP 4</span>
+            <h2 class="section-title">Write the<br><span style="color: var(--accent-mint)">Server Code</span></h2>
+            <p class="section-subtitle">
+                Copy this entire code into your server.py file. Don't worry — we'll explain every line!
+            </p>
+            <div class="code-container fade-in">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="code-dot red"></div>
+                        <div class="code-dot yellow"></div>
+                        <div class="code-dot green"></div>
+                    </div>
+                    <span class="code-filename">server.py</span>
+                    <button class="code-copy" onclick="copyCode(this)">Copy All</button>
+                </div>
+                <div class="code-block">
+<span class="comment"># Import the MCP library</span>
+<span class="keyword">from</span> mcp.server.fastmcp <span class="keyword">import</span> FastMCP
+
+<span class="comment"># Create your MCP server with a name</span>
+<span class="variable">mcp</span> = FastMCP(<span class="string">"My First MCP Server"</span>)
+
+<span class="comment"># Define a tool that adds two numbers</span>
+<span class="keyword">@mcp.tool</span>()
+<span class="keyword">def</span> <span class="function">add_numbers</span>(a: <span class="variable">int</span>, b: <span class="variable">int</span>) -> <span class="variable">int</span>:
+    <span class="string">"""Add two numbers together and return the result."""</span>
+    <span class="keyword">return</span> a + b
+
+<span class="comment"># Define a tool that greets someone</span>
+<span class="keyword">@mcp.tool</span>()
+<span class="keyword">def</span> <span class="function">greet</span>(name: <span class="variable">str</span>) -> <span class="variable">str</span>:
+    <span class="string">"""Say hello to someone by name."""</span>
+    <span class="keyword">return</span> <span class="string">f"Hello, {name}! Welcome to MCP! 🎉"</span>
+
+<span class="comment"># Define a tool that gets the current time</span>
+<span class="keyword">@mcp.tool</span>()
+<span class="keyword">def</span> <span class="function">get_current_time</span>() -> <span class="variable">str</span>:
+    <span class="string">"""Get the current date and time."""</span>
+    <span class="keyword">from</span> datetime <span class="keyword">import</span> datetime
+    <span class="keyword">return</span> datetime.now().strftime(<span class="string">"%Y-%m-%d %H:%M:%S"</span>)
+                </div>
+            </div>
+            <div class="tip-box fade-in stagger-1">
+                <span class="tip-icon">💾</span>
+                <div class="tip-content">
+                    <strong>Don't forget to save!</strong> Press <strong>Ctrl + S</strong> (Windows) or <strong>⌘ + S</strong> (Mac) after pasting the code.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 10: Understanding the Code -->
+    <section class="slide" id="slide-9">
+        <div class="bg-orb bg-orb-2" style="opacity: 0.15;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">09 / CODE EXPLAINED</span>
+            <h2 class="section-title">What Does<br><span style="color: var(--accent-lavender)">Each Part Do?</span></h2>
+            <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+                <div class="card fade-in">
+                    <div class="card-icon blue">1️⃣</div>
+                    <h3 class="card-title">Import & Create Server</h3>
+                    <div class="code-container" style="margin-top: 1rem; margin-bottom: 0;">
+                        <div class="code-block" style="padding: 1rem; font-size: 0.8rem;">
+<span class="keyword">from</span> mcp.server.fastmcp <span class="keyword">import</span> FastMCP
+<span class="variable">mcp</span> = FastMCP(<span class="string">"My First MCP"</span>)
+                        </div>
+                    </div>
+                    <p class="card-desc" style="margin-top: 1rem;">We import the FastMCP helper and create a server instance. The name is what Claude will see.</p>
+                </div>
+                <div class="card fade-in stagger-1">
+                    <div class="card-icon coral">2️⃣</div>
+                    <h3 class="card-title">The @mcp.tool() Decorator</h3>
+                    <div class="code-container" style="margin-top: 1rem; margin-bottom: 0;">
+                        <div class="code-block" style="padding: 1rem; font-size: 0.8rem;">
+<span class="keyword">@mcp.tool</span>()
+<span class="keyword">def</span> <span class="function">my_function</span>():
+                        </div>
+                    </div>
+                    <p class="card-desc" style="margin-top: 1rem;">This "decorator" tells MCP: "Hey, this function is a tool that AI can use!" Magic!</p>
+                </div>
+                <div class="card fade-in stagger-2">
+                    <div class="card-icon mint">3️⃣</div>
+                    <h3 class="card-title">Type Hints</h3>
+                    <div class="code-container" style="margin-top: 1rem; margin-bottom: 0;">
+                        <div class="code-block" style="padding: 1rem; font-size: 0.8rem;">
+<span class="keyword">def</span> <span class="function">add</span>(a: <span class="variable">int</span>, b: <span class="variable">int</span>) -> <span class="variable">int</span>:
+                        </div>
+                    </div>
+                    <p class="card-desc" style="margin-top: 1rem;"><code>a: int</code> tells Claude "a must be a number". <code>-> int</code> says "this returns a number".</p>
+                </div>
+                <div class="card fade-in stagger-3">
+                    <div class="card-icon gold">4️⃣</div>
+                    <h3 class="card-title">The Docstring</h3>
+                    <div class="code-container" style="margin-top: 1rem; margin-bottom: 0;">
+                        <div class="code-block" style="padding: 1rem; font-size: 0.8rem;">
+<span class="string">"""Add two numbers together."""</span>
+                        </div>
+                    </div>
+                    <p class="card-desc" style="margin-top: 1rem;">The text in triple quotes describes what the tool does. Claude reads this to know when to use it!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 11: Configure Claude Desktop -->
+    <section class="slide" id="slide-10">
+        <div class="bg-orb bg-orb-3" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">10 / STEP 5</span>
+            <h2 class="section-title">Configure<br><span style="color: var(--accent-coral)">Claude Desktop</span></h2>
+            <p class="section-subtitle">
+                Now we need to tell Claude Desktop about our MCP server. This is the final step!
+            </p>
+            <div class="two-col">
+                <div>
+                    <div class="instruction-card fade-in">
+                        <div class="instruction-header">
+                            <div class="instruction-number">1</div>
+                            <div class="instruction-title">Find the config file</div>
+                        </div>
+                        <div class="instruction-content">
+                            <p style="margin-bottom: 1rem;">The Claude config file is located at:</p>
+                            <div class="file-path" style="display: block; word-break: break-all;">
+                                <strong>Mac:</strong><br>
+                                ~/Library/Application Support/Claude/claude_desktop_config.json
+                            </div>
+                            <div class="file-path" style="display: block; margin-top: 0.5rem; word-break: break-all;">
+                                <strong>Windows:</strong><br>
+                                %APPDATA%\Claude\claude_desktop_config.json
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instruction-card fade-in stagger-1">
+                        <div class="instruction-header">
+                            <div class="instruction-number">2</div>
+                            <div class="instruction-title">Open and edit the file</div>
+                        </div>
+                        <div class="instruction-content">
+                            <ol class="steps-list">
+                                <li>Open <strong>Finder</strong> (Mac) or <strong>File Explorer</strong> (Windows)</li>
+                                <li>Press <strong>⌘+Shift+G</strong> (Mac) or paste path in address bar (Windows)</li>
+                                <li>Open <strong>claude_desktop_config.json</strong> in your code editor</li>
+                                <li>If the file doesn't exist, create it!</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="code-container fade-in stagger-2">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <div class="code-dot red"></div>
+                                <div class="code-dot yellow"></div>
+                                <div class="code-dot green"></div>
+                            </div>
+                            <span class="code-filename">claude_desktop_config.json</span>
+                            <button class="code-copy" onclick="copyCode(this)">Copy</button>
+                        </div>
+                        <div class="code-block">
+{
+  <span class="string">"mcpServers"</span>: {
+    <span class="string">"my-first-mcp"</span>: {
+      <span class="string">"command"</span>: <span class="string">"python"</span>,
+      <span class="string">"args"</span>: [
+        <span class="string">"-m"</span>,
+        <span class="string">"mcp.server.fastmcp"</span>,
+        <span class="string">"run"</span>,
+        <span class="string">"/FULL/PATH/TO/my-mcp-server/server.py"</span>
+      ]
+    }
+  }
+}
+                        </div>
+                    </div>
+                    <div class="warning-box fade-in stagger-3">
+                        <span style="font-size: 1.25rem;">⚠️</span>
+                        <div class="warning-content">
+                            <strong>Important:</strong> Replace <code>/FULL/PATH/TO/</code> with your actual path! Example: <code>/Users/varun/my-mcp-server/server.py</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 12: Test It -->
+    <section class="slide" id="slide-11">
+        <div class="bg-orb bg-orb-1" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">11 / STEP 6</span>
+            <h2 class="section-title">Test Your<br><span style="color: var(--accent-mint)">MCP Server! 🎉</span></h2>
+            <p class="section-subtitle">
+                You're almost done! Let's restart Claude and test your new tools.
+            </p>
+            <div class="instruction-card fade-in">
+                <div class="instruction-header">
+                    <div class="instruction-number">1</div>
+                    <div class="instruction-title">Restart Claude Desktop</div>
+                </div>
+                <div class="instruction-content">
+                    <ol class="steps-list">
+                        <li><strong>Completely quit</strong> Claude Desktop (right-click dock icon → Quit on Mac)</li>
+                        <li><strong>Open Claude Desktop</strong> again</li>
+                        <li>Look for the <strong>🔧 tools icon</strong> in the chat input area — if you see it, MCP is connected!</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="instruction-card fade-in stagger-1">
+                <div class="instruction-header">
+                    <div class="instruction-number">2</div>
+                    <div class="instruction-title">Try these prompts with Claude</div>
+                </div>
+                <div class="card-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 1rem;">
+                    <div class="card" style="background: rgba(78, 205, 196, 0.08); border-color: rgba(78, 205, 196, 0.2);">
+                        <p style="color: var(--text-primary); font-size: 1rem;">💬 "What is 42 + 17?"</p>
+                        <p class="card-desc" style="font-size: 0.85rem; margin-top: 0.5rem;">Tests add_numbers tool</p>
+                    </div>
+                    <div class="card" style="background: rgba(255, 217, 61, 0.08); border-color: rgba(255, 217, 61, 0.2);">
+                        <p style="color: var(--text-primary); font-size: 1rem;">💬 "Greet me, my name is Sarah"</p>
+                        <p class="card-desc" style="font-size: 0.85rem; margin-top: 0.5rem;">Tests greet tool</p>
+                    </div>
+                    <div class="card" style="background: rgba(162, 155, 254, 0.08); border-color: rgba(162, 155, 254, 0.2);">
+                        <p style="color: var(--text-primary); font-size: 1rem;">💬 "What time is it?"</p>
+                        <p class="card-desc" style="font-size: 0.85rem; margin-top: 0.5rem;">Tests get_current_time</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-box fade-in stagger-2">
+                <span class="tip-icon">🎊</span>
+                <div class="tip-content">
+                    <strong>Congratulations!</strong> If Claude uses your tools, you've successfully built your first MCP server! You just extended AI with your own custom capabilities!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 13: What's Next -->
+    <section class="slide" id="slide-12">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content" style="text-align: center;">
+            <span class="section-number">12 / WHAT'S NEXT</span>
+            <h2 class="section-title">Keep Building<br><span class="gradient">Amazing Things!</span></h2>
+            <p class="section-subtitle" style="margin: 0 auto 2rem;">
+                You now understand the fundamentals. Here's where to learn more:
+            </p>
+            <div class="resource-grid" style="max-width: 900px; margin: 0 auto;">
+                <a href="https://modelcontextprotocol.io/quickstart/server" target="_blank" class="resource-link">
+                    <span>📚</span>
+                    <div>
+                        <strong>Official MCP Quickstart</strong>
+                        <p>Step-by-step official guide</p>
+                    </div>
+                </a>
+                <a href="https://modelcontextprotocol.io/docs/concepts/tools" target="_blank" class="resource-link">
+                    <span>🔧</span>
+                    <div>
+                        <strong>Tools Documentation</strong>
+                        <p>Deep dive into MCP tools</p>
+                    </div>
+                </a>
+                <a href="https://github.com/modelcontextprotocol/servers" target="_blank" class="resource-link">
+                    <span>💻</span>
+                    <div>
+                        <strong>Example MCP Servers</strong>
+                        <p>Official reference implementations</p>
+                    </div>
+                </a>
+                <a href="https://glama.ai/mcp/servers" target="_blank" class="resource-link">
+                    <span>🗂️</span>
+                    <div>
+                        <strong>MCP Server Directory</strong>
+                        <p>Community-built servers</p>
+                    </div>
+                </a>
+                <a href="https://smithery.ai" target="_blank" class="resource-link">
+                    <span>⚒️</span>
+                    <div>
+                        <strong>Smithery.ai</strong>
+                        <p>Discover & deploy MCPs</p>
+                    </div>
+                </a>
+                <a href="https://github.com/modelcontextprotocol/python-sdk" target="_blank" class="resource-link">
+                    <span>🐍</span>
+                    <div>
+                        <strong>Python SDK</strong>
+                        <p>Full Python documentation</p>
+                    </div>
+                </a>
+            </div>
+            <div style="margin-top: 3rem;">
+                <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--text-secondary);">Ideas for your next MCP server:</h3>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <div class="card" style="padding: 1.25rem 1.75rem; display: inline-flex; flex-direction: column; align-items: center;">
+                        <span style="font-size: 1.75rem; margin-bottom: 0.4rem;">📊</span>
+                        <strong style="font-size: 0.9rem;">Query a Database</strong>
+                    </div>
+                    <div class="card" style="padding: 1.25rem 1.75rem; display: inline-flex; flex-direction: column; align-items: center;">
+                        <span style="font-size: 1.75rem; margin-bottom: 0.4rem;">📁</span>
+                        <strong style="font-size: 0.9rem;">Read Local Files</strong>
+                    </div>
+                    <div class="card" style="padding: 1.25rem 1.75rem; display: inline-flex; flex-direction: column; align-items: center;">
+                        <span style="font-size: 1.75rem; margin-bottom: 0.4rem;">🔔</span>
+                        <strong style="font-size: 0.9rem;">Send Slack Messages</strong>
+                    </div>
+                    <div class="card" style="padding: 1.25rem 1.75rem; display: inline-flex; flex-direction: column; align-items: center;">
+                        <span style="font-size: 1.75rem; margin-bottom: 0.4rem;">🌤️</span>
+                        <strong style="font-size: 0.9rem;">Weather API</strong>
+                    </div>
+                    <div class="card" style="padding: 1.25rem 1.75rem; display: inline-flex; flex-direction: column; align-items: center;">
+                        <span style="font-size: 1.75rem; margin-bottom: 0.4rem;">📝</span>
+                        <strong style="font-size: 0.9rem;">Notion Integration</strong>
+                    </div>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); margin-top: 3rem; font-size: 1.1rem;">
+                Questions? Let's build together! 🚀
+            </p>
+        </div>
+    </section>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const currentSlideEl = document.getElementById('currentSlide');
+        const totalSlidesEl = document.getElementById('totalSlides');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        totalSlidesEl.textContent = slides.length;
+
+        // Update progress and slide counter
+        function updateProgress(index) {
+            const progress = ((index + 1) / slides.length) * 100;
+            progressBar.style.width = progress + '%';
+            currentSlideEl.textContent = index + 1;
+        }
+
+        // Observe slides for intersection
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const slideIndex = Array.from(slides).indexOf(entry.target);
+                    updateProgress(slideIndex);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        slides.forEach(slide => observer.observe(slide));
+
+        // Navigation buttons
+        function getCurrentSlideIndex() {
+            for (let i = 0; i < slides.length; i++) {
+                const rect = slides[i].getBoundingClientRect();
+                if (rect.top >= -100 && rect.top <= window.innerHeight / 2) {
+                    return i;
+                }
+            }
+            return 0;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            const current = getCurrentSlideIndex();
+            if (current > 0) {
+                slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            const current = getCurrentSlideIndex();
+            if (current < slides.length - 1) {
+                slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const current = getCurrentSlideIndex();
+
+            if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                if (current < slides.length - 1) {
+                    slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+                }
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (current > 0) {
+                    slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+
+        // Fade in elements on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        // Copy code function
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-container').querySelector('.code-block');
+            const text = codeBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
