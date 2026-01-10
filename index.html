@@ -15,6 +15,8 @@
             --accent-gold: #ffd93d;
             --accent-lavender: #a29bfe;
             --accent-blue: #74b9ff;
+            --accent-green: #00b894;
+            --accent-orange: #fdcb6e;
             --text-primary: #ffffff;
             --text-secondary: #a0a0b0;
             --text-muted: #606070;
@@ -334,6 +336,8 @@
         .card-icon.gold { background: rgba(255, 217, 61, 0.15); }
         .card-icon.lavender { background: rgba(162, 155, 254, 0.15); }
         .card-icon.blue { background: rgba(116, 185, 255, 0.15); }
+        .card-icon.green { background: rgba(0, 184, 148, 0.15); }
+        .card-icon.orange { background: rgba(253, 203, 110, 0.15); }
 
         .card-title {
             font-size: 1.2rem;
@@ -435,6 +439,10 @@
             box-shadow: 0 10px 30px rgba(78, 205, 196, 0.15);
         }
 
+        .download-btn.green {
+            background: linear-gradient(135deg, #00b894 0%, #4ecdc4 100%);
+        }
+
         .download-links {
             display: flex;
             gap: 0.75rem;
@@ -534,6 +542,56 @@
         .device-icon.tool-1 { right: 0; top: 20%; }
         .device-icon.tool-2 { right: 0; top: 50%; transform: translateY(-50%); }
         .device-icon.tool-3 { right: 0; bottom: 20%; }
+
+        /* Flow Diagram */
+        .flow-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .flow-box {
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            min-width: 140px;
+        }
+
+        .flow-box.highlight {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: var(--accent-coral);
+        }
+
+        .flow-box.server {
+            background: rgba(78, 205, 196, 0.1);
+            border-color: var(--accent-mint);
+        }
+
+        .flow-box.api {
+            background: rgba(255, 217, 61, 0.1);
+            border-color: var(--accent-gold);
+        }
+
+        .flow-box span {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .flow-box small {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .flow-arrow {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+        }
 
         /* Step Cards */
         .instruction-card {
@@ -665,6 +723,19 @@
             }
         }
 
+        /* Three Column Layout */
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .three-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Checklist */
         .checklist {
             list-style: none;
@@ -754,6 +825,72 @@
 
         .warning-box .warning-content strong {
             color: var(--accent-coral);
+        }
+
+        /* Success Box */
+        .success-box {
+            background: rgba(0, 184, 148, 0.08);
+            border: 1px solid rgba(0, 184, 148, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .success-box .success-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .success-box .success-content strong {
+            color: var(--accent-green);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(116, 185, 255, 0.08);
+            border: 1px solid rgba(116, 185, 255, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .info-box .info-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .info-box .info-content strong {
+            color: var(--accent-blue);
+        }
+
+        /* Security Box */
+        .security-box {
+            background: rgba(162, 155, 254, 0.08);
+            border: 1px solid rgba(162, 155, 254, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .security-box .security-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .security-box .security-content strong {
+            color: var(--accent-lavender);
         }
 
         /* File Path Display */
@@ -849,6 +986,93 @@
             margin: 0;
         }
 
+        /* FAQ Accordion */
+        .faq-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--accent-coral);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-content {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Troubleshooting Table */
+        .troubleshoot-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .troubleshoot-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .troubleshoot-error {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-coral);
+            background: rgba(255, 107, 107, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .troubleshoot-cause {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .troubleshoot-fix {
+            color: var(--accent-mint);
+            font-weight: 500;
+        }
+
         /* Progress indicator on scroll */
         .progress-bar {
             position: fixed;
@@ -876,6 +1100,14 @@
 
             .download-card {
                 padding: 1.5rem;
+            }
+
+            .flow-container {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
             }
         }
 
@@ -924,6 +1156,35 @@
             font-size: 0.875em;
             color: var(--accent-mint);
         }
+
+        /* Table of Contents */
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .toc-item {
+            padding: 0.75rem 1rem;
+            background: var(--bg-card);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toc-item .toc-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-coral);
+            background: rgba(255, 107, 107, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body>
@@ -932,7 +1193,7 @@
     <!-- Navigation -->
     <nav class="nav">
         <div class="nav-logo">MCP Workshop</div>
-        <div class="nav-slide-count"><span id="currentSlide">1</span> / <span id="totalSlides">12</span></div>
+        <div class="nav-slide-count"><span id="currentSlide">1</span> / <span id="totalSlides">18</span></div>
         <div class="nav-controls">
             <button class="nav-btn" id="prevBtn">↑</button>
             <button class="nav-btn" id="nextBtn">↓</button>
@@ -951,7 +1212,7 @@
                 <span class="gradient">MCP Server</span>
             </h1>
             <p class="hero-subtitle">
-                A step-by-step beginner's guide to creating Model Context Protocol servers — no prior experience needed!
+                A complete beginner's guide to creating Model Context Protocol servers — no prior experience needed!
             </p>
             <div class="hero-meta">
                 <div class="meta-item">
@@ -960,12 +1221,20 @@
                 </div>
                 <div class="meta-item">
                     <div class="meta-icon mint">⏱️</div>
-                    <span>45 Min Workshop</span>
+                    <span>60 Min Workshop</span>
                 </div>
                 <div class="meta-item">
                     <div class="meta-icon gold">🛠️</div>
                     <span>Hands-On Building</span>
                 </div>
+            </div>
+            <div class="toc-grid" style="margin-top: 2.5rem;">
+                <div class="toc-item"><span class="toc-num">01-03</span> What is MCP & Why</div>
+                <div class="toc-item"><span class="toc-num">04-05</span> Setup & Downloads</div>
+                <div class="toc-item"><span class="toc-num">06-11</span> Build Your Server</div>
+                <div class="toc-item"><span class="toc-num">12-13</span> Test & Troubleshoot</div>
+                <div class="toc-item"><span class="toc-num">14-15</span> Real API Example</div>
+                <div class="toc-item"><span class="toc-num">16-18</span> Security, FAQ & Next</div>
             </div>
         </div>
     </section>
@@ -1086,12 +1355,92 @@
         </div>
     </section>
 
-    <!-- Slide 5: What You'll Need - Downloads -->
+    <!-- Slide 5: How MCP Works - Visual Flow -->
     <section class="slide" id="slide-4">
-        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-orb bg-orb-3" style="opacity: 0.2;"></div>
         <div class="bg-grid"></div>
         <div class="slide-content">
-            <span class="section-number">04 / SETUP</span>
+            <span class="section-number">04 / HOW IT WORKS</span>
+            <h2 class="section-title">The Request/<br><span style="color: var(--accent-gold)">Response Flow</span></h2>
+            <p class="section-subtitle">
+                What actually happens when Claude uses your MCP tool? Let's trace the journey:
+            </p>
+            <div class="flow-container fade-in">
+                <div class="flow-box highlight">
+                    <span>👤</span>
+                    <strong>You</strong>
+                    <small>"What's the weather?"</small>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box highlight">
+                    <span>🤖</span>
+                    <strong>Claude</strong>
+                    <small>Decides to use tool</small>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box server">
+                    <span>⚡</span>
+                    <strong>Your MCP</strong>
+                    <small>Runs your code</small>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box api">
+                    <span>🌐</span>
+                    <strong>Weather API</strong>
+                    <small>Returns data</small>
+                </div>
+            </div>
+            <div class="flow-container fade-in stagger-1" style="margin-top: 1rem;">
+                <div class="flow-box highlight">
+                    <span>👤</span>
+                    <strong>You</strong>
+                    <small>See the answer!</small>
+                </div>
+                <span class="flow-arrow">←</span>
+                <div class="flow-box highlight">
+                    <span>🤖</span>
+                    <strong>Claude</strong>
+                    <small>Formats response</small>
+                </div>
+                <span class="flow-arrow">←</span>
+                <div class="flow-box server">
+                    <span>⚡</span>
+                    <strong>Your MCP</strong>
+                    <small>Returns result</small>
+                </div>
+                <span class="flow-arrow">←</span>
+                <div class="flow-box api">
+                    <span>🌐</span>
+                    <strong>Weather API</strong>
+                    <small>72°F, Sunny</small>
+                </div>
+            </div>
+            <div class="card-grid" style="margin-top: 2rem;">
+                <div class="card fade-in stagger-2">
+                    <div class="card-icon blue">1️⃣</div>
+                    <h3 class="card-title">Claude Reads Tool Descriptions</h3>
+                    <p class="card-desc">When you connect an MCP, Claude learns what tools are available by reading their names and descriptions.</p>
+                </div>
+                <div class="card fade-in stagger-3">
+                    <div class="card-icon mint">2️⃣</div>
+                    <h3 class="card-title">Claude Decides When to Use Them</h3>
+                    <p class="card-desc">Based on your question, Claude decides if a tool would help and calls it with the right parameters.</p>
+                </div>
+                <div class="card fade-in stagger-4">
+                    <div class="card-icon gold">3️⃣</div>
+                    <h3 class="card-title">Your Code Runs & Returns</h3>
+                    <p class="card-desc">Your Python function executes, does its thing (API calls, calculations, etc.), and sends results back to Claude.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: What You'll Need - Downloads -->
+    <section class="slide" id="slide-5">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">05 / SETUP</span>
             <h2 class="section-title">Download &<br><span style="color: var(--accent-coral)">Install These Tools</span></h2>
             <p class="section-subtitle">
                 Before we start coding, let's get your computer ready. Install these three things:
@@ -1147,12 +1496,12 @@
         </div>
     </section>
 
-    <!-- Slide 6: Open Terminal -->
-    <section class="slide" id="slide-5">
-        <div class="bg-orb bg-orb-1" style="opacity: 0.2;"></div>
+    <!-- Slide 7: Open Terminal -->
+    <section class="slide" id="slide-6">
+        <div class="bg-orb bg-orb-2" style="opacity: 0.2;"></div>
         <div class="bg-grid"></div>
         <div class="slide-content">
-            <span class="section-number">05 / STEP 1</span>
+            <span class="section-number">06 / STEP 1</span>
             <h2 class="section-title">Open Your<br><span style="color: var(--accent-mint)">Terminal / Command Line</span></h2>
             <p class="section-subtitle">
                 The terminal is where we'll run commands to set up our project. Here's how to open it:
@@ -1218,12 +1567,12 @@ python3 --version
         </div>
     </section>
 
-    <!-- Slide 7: Create Project Folder -->
-    <section class="slide" id="slide-6">
-        <div class="bg-orb bg-orb-2" style="opacity: 0.2;"></div>
+    <!-- Slide 8: Create Project Folder -->
+    <section class="slide" id="slide-7">
+        <div class="bg-orb bg-orb-3" style="opacity: 0.2;"></div>
         <div class="bg-grid"></div>
         <div class="slide-content">
-            <span class="section-number">06 / STEP 2</span>
+            <span class="section-number">07 / STEP 2</span>
             <h2 class="section-title">Create Your<br><span style="color: var(--accent-gold)">Project Folder</span></h2>
             <p class="section-subtitle">
                 Let's create a folder for our MCP server and set it up properly. Copy and paste these commands one by one:
@@ -1285,12 +1634,111 @@ pip3 install mcp
         </div>
     </section>
 
-    <!-- Slide 8: Create the Server File -->
-    <section class="slide" id="slide-7">
-        <div class="bg-orb bg-orb-3" style="opacity: 0.2;"></div>
+    <!-- Slide 9: Alternative - Using uv -->
+    <section class="slide" id="slide-8">
+        <div class="bg-orb bg-orb-1" style="opacity: 0.2;"></div>
         <div class="bg-grid"></div>
         <div class="slide-content">
-            <span class="section-number">07 / STEP 3</span>
+            <span class="section-number">08 / ALTERNATIVE SETUP</span>
+            <h2 class="section-title">Using <span style="color: var(--accent-green)">uv</span> (Recommended)</h2>
+            <p class="section-subtitle">
+                The official MCP docs recommend <code>uv</code> — a faster, modern Python package manager. Here's how to use it:
+            </p>
+            <div class="two-col">
+                <div>
+                    <div class="instruction-card fade-in">
+                        <div class="instruction-header">
+                            <div class="instruction-number">1</div>
+                            <div class="instruction-title">Install uv first</div>
+                        </div>
+                        <div class="code-container" style="margin-top: 0;">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-filename">Terminal</span>
+                                <button class="code-copy" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-block">
+<span class="comment"># Mac/Linux:</span>
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+<span class="comment"># Windows (PowerShell):</span>
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instruction-card fade-in stagger-1">
+                        <div class="instruction-header">
+                            <div class="instruction-number">2</div>
+                            <div class="instruction-title">Create project with uv</div>
+                        </div>
+                        <div class="code-container" style="margin-top: 0;">
+                            <div class="code-header">
+                                <div class="code-dots">
+                                    <div class="code-dot red"></div>
+                                    <div class="code-dot yellow"></div>
+                                    <div class="code-dot green"></div>
+                                </div>
+                                <span class="code-filename">Terminal</span>
+                                <button class="code-copy" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-block">
+<span class="comment"># Create project and install MCP</span>
+uv init my-mcp-server
+cd my-mcp-server
+uv add mcp
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card fade-in stagger-2" style="background: rgba(0, 184, 148, 0.08); border-color: rgba(0, 184, 148, 0.2);">
+                        <div class="card-icon green">🚀</div>
+                        <h3 class="card-title">Why uv?</h3>
+                        <ul class="checklist" style="margin-top: 1rem;">
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <div class="check-content">
+                                    <strong>10-100x faster</strong>
+                                    <span>than pip for installing packages</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <div class="check-content">
+                                    <strong>Automatic virtual environments</strong>
+                                    <span>keeps your projects isolated</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="check-icon">✓</span>
+                                <div class="check-content">
+                                    <strong>Official recommendation</strong>
+                                    <span>from MCP documentation</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="info-box fade-in stagger-3">
+                        <span style="font-size: 1.25rem;">ℹ️</span>
+                        <div class="info-content">
+                            <strong>Which should I use?</strong> If you're new to Python, <code>pip</code> is simpler. If you want the modern approach, use <code>uv</code>. Both work fine!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 10: Create the Server File -->
+    <section class="slide" id="slide-9">
+        <div class="bg-orb bg-orb-2" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">09 / STEP 3</span>
             <h2 class="section-title">Create Your<br><span style="color: var(--accent-coral)">Server File</span></h2>
             <p class="section-subtitle">
                 Now let's open VS Code / Cursor and create our Python file:
@@ -1346,12 +1794,12 @@ pip3 install mcp
         </div>
     </section>
 
-    <!-- Slide 9: Write the Code -->
-    <section class="slide" id="slide-8">
-        <div class="bg-orb bg-orb-1" style="opacity: 0.15;"></div>
+    <!-- Slide 11: Write the Code -->
+    <section class="slide" id="slide-10">
+        <div class="bg-orb bg-orb-3" style="opacity: 0.15;"></div>
         <div class="bg-grid"></div>
         <div class="slide-content">
-            <span class="section-number">08 / STEP 4</span>
+            <span class="section-number">10 / STEP 4</span>
             <h2 class="section-title">Write the<br><span style="color: var(--accent-mint)">Server Code</span></h2>
             <p class="section-subtitle">
                 Copy this entire code into your server.py file. Don't worry — we'll explain every line!
@@ -1402,12 +1850,12 @@ pip3 install mcp
         </div>
     </section>
 
-    <!-- Slide 10: Understanding the Code -->
-    <section class="slide" id="slide-9">
-        <div class="bg-orb bg-orb-2" style="opacity: 0.15;"></div>
+    <!-- Slide 12: Understanding the Code -->
+    <section class="slide" id="slide-11">
+        <div class="bg-orb bg-orb-1" style="opacity: 0.15;"></div>
         <div class="bg-grid"></div>
         <div class="slide-content">
-            <span class="section-number">09 / CODE EXPLAINED</span>
+            <span class="section-number">11 / CODE EXPLAINED</span>
             <h2 class="section-title">What Does<br><span style="color: var(--accent-lavender)">Each Part Do?</span></h2>
             <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
                 <div class="card fade-in">
@@ -1456,12 +1904,73 @@ pip3 install mcp
         </div>
     </section>
 
-    <!-- Slide 11: Configure Claude Desktop -->
-    <section class="slide" id="slide-10">
+    <!-- Slide 13: Find Your File Path -->
+    <section class="slide" id="slide-12">
+        <div class="bg-orb bg-orb-2" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">12 / STEP 5</span>
+            <h2 class="section-title">Find Your<br><span style="color: var(--accent-gold)">Full File Path</span></h2>
+            <p class="section-subtitle">
+                You'll need the complete path to your server.py file for the config. Here's how to find it:
+            </p>
+            <div class="two-col">
+                <div>
+                    <div class="instruction-card fade-in">
+                        <div class="instruction-header">
+                            <div class="instruction-number">🍎</div>
+                            <div class="instruction-title">On Mac</div>
+                        </div>
+                        <div class="instruction-content">
+                            <ol class="steps-list">
+                                <li>Open <strong>Terminal</strong></li>
+                                <li>Navigate to your folder: <code>cd my-mcp-server</code></li>
+                                <li>Type <code>pwd</code> and press Enter</li>
+                                <li>You'll see something like: <code>/Users/yourname/my-mcp-server</code></li>
+                                <li>Add <code>/server.py</code> to get the full path</li>
+                            </ol>
+                            <div class="file-path" style="display: block; margin-top: 1rem;">
+                                /Users/yourname/my-mcp-server/server.py
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="instruction-card fade-in stagger-1">
+                        <div class="instruction-header">
+                            <div class="instruction-number">🪟</div>
+                            <div class="instruction-title">On Windows</div>
+                        </div>
+                        <div class="instruction-content">
+                            <ol class="steps-list">
+                                <li>Open <strong>File Explorer</strong></li>
+                                <li>Navigate to your <strong>my-mcp-server</strong> folder</li>
+                                <li>Click in the <strong>address bar</strong> at the top</li>
+                                <li>Copy the path shown</li>
+                                <li>Add <code>\server.py</code> to get the full path</li>
+                            </ol>
+                            <div class="file-path" style="display: block; margin-top: 1rem;">
+                                C:\Users\yourname\my-mcp-server\server.py
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-box fade-in stagger-2">
+                <span class="tip-icon">💡</span>
+                <div class="tip-content">
+                    <strong>VS Code trick:</strong> Right-click on server.py in the file explorer sidebar and select "Copy Path" to get the full path instantly!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 14: Configure Claude Desktop -->
+    <section class="slide" id="slide-13">
         <div class="bg-orb bg-orb-3" style="opacity: 0.2;"></div>
         <div class="bg-grid"></div>
         <div class="slide-content">
-            <span class="section-number">10 / STEP 5</span>
+            <span class="section-number">13 / STEP 6</span>
             <h2 class="section-title">Configure<br><span style="color: var(--accent-coral)">Claude Desktop</span></h2>
             <p class="section-subtitle">
                 Now we need to tell Claude Desktop about our MCP server. This is the final step!
@@ -1538,13 +2047,71 @@ pip3 install mcp
         </div>
     </section>
 
-    <!-- Slide 12: Test It -->
-    <section class="slide" id="slide-11">
+    <!-- Slide 15: Test Locally First -->
+    <section class="slide" id="slide-14">
         <div class="bg-orb bg-orb-1" style="opacity: 0.2;"></div>
         <div class="bg-grid"></div>
         <div class="slide-content">
-            <span class="section-number">11 / STEP 6</span>
-            <h2 class="section-title">Test Your<br><span style="color: var(--accent-mint)">MCP Server! 🎉</span></h2>
+            <span class="section-number">14 / STEP 7</span>
+            <h2 class="section-title">Test Locally<br><span style="color: var(--accent-mint)">Before Connecting</span></h2>
+            <p class="section-subtitle">
+                Before connecting to Claude, let's make sure your server works! The MCP SDK includes a dev tool for testing:
+            </p>
+            <div class="instruction-card fade-in">
+                <div class="instruction-header">
+                    <div class="instruction-number">1</div>
+                    <div class="instruction-title">Run the dev server</div>
+                </div>
+                <div class="code-container" style="margin-top: 0;">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <div class="code-dot red"></div>
+                            <div class="code-dot yellow"></div>
+                            <div class="code-dot green"></div>
+                        </div>
+                        <span class="code-filename">Terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-block">
+<span class="comment"># Navigate to your project folder first</span>
+cd my-mcp-server
+
+<span class="comment"># Run the MCP inspector/dev tool</span>
+mcp dev server.py
+
+<span class="comment"># Or if using uv:</span>
+uv run mcp dev server.py
+                    </div>
+                </div>
+            </div>
+            <div class="two-col" style="margin-top: 1.5rem;">
+                <div class="card fade-in stagger-1" style="background: rgba(0, 184, 148, 0.08); border-color: rgba(0, 184, 148, 0.2);">
+                    <div class="card-icon green">✅</div>
+                    <h3 class="card-title">If it works...</h3>
+                    <p class="card-desc">You'll see a web interface open in your browser where you can test your tools interactively. Try calling <code>add_numbers</code> with some values!</p>
+                </div>
+                <div class="card fade-in stagger-2" style="background: rgba(255, 107, 107, 0.08); border-color: rgba(255, 107, 107, 0.2);">
+                    <div class="card-icon coral">❌</div>
+                    <h3 class="card-title">If it fails...</h3>
+                    <p class="card-desc">Check the error message. Common issues: typos in code, missing <code>mcp</code> package, or Python version too old. Fix these before proceeding!</p>
+                </div>
+            </div>
+            <div class="success-box fade-in stagger-3">
+                <span style="font-size: 1.25rem;">🎯</span>
+                <div class="success-content">
+                    <strong>Pro tip:</strong> The dev tool is great for debugging. If your tool doesn't work in Claude later, test it here first to isolate the problem!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 16: Test with Claude -->
+    <section class="slide" id="slide-15">
+        <div class="bg-orb bg-orb-2" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">15 / STEP 8</span>
+            <h2 class="section-title">Test with<br><span style="color: var(--accent-gold)">Claude Desktop! 🎉</span></h2>
             <p class="section-subtitle">
                 You're almost done! Let's restart Claude and test your new tools.
             </p>
@@ -1555,9 +2122,10 @@ pip3 install mcp
                 </div>
                 <div class="instruction-content">
                     <ol class="steps-list">
-                        <li><strong>Completely quit</strong> Claude Desktop (right-click dock icon → Quit on Mac)</li>
+                        <li><strong>Completely quit</strong> Claude Desktop (right-click dock icon → Quit on Mac, or close from system tray on Windows)</li>
                         <li><strong>Open Claude Desktop</strong> again</li>
                         <li>Look for the <strong>🔧 tools icon</strong> in the chat input area — if you see it, MCP is connected!</li>
+                        <li>Click the tools icon to verify your <strong>"my-first-mcp"</strong> server is listed</li>
                     </ol>
                 </div>
             </div>
@@ -1576,7 +2144,7 @@ pip3 install mcp
                         <p class="card-desc" style="font-size: 0.85rem; margin-top: 0.5rem;">Tests greet tool</p>
                     </div>
                     <div class="card" style="background: rgba(162, 155, 254, 0.08); border-color: rgba(162, 155, 254, 0.2);">
-                        <p style="color: var(--text-primary); font-size: 1rem;">💬 "What time is it?"</p>
+                        <p style="color: var(--text-primary); font-size: 1rem;">💬 "What time is it right now?"</p>
                         <p class="card-desc" style="font-size: 0.85rem; margin-top: 0.5rem;">Tests get_current_time</p>
                     </div>
                 </div>
@@ -1590,13 +2158,265 @@ pip3 install mcp
         </div>
     </section>
 
-    <!-- Slide 13: What's Next -->
-    <section class="slide" id="slide-12">
+    <!-- Slide 17: Troubleshooting -->
+    <section class="slide" id="slide-16">
+        <div class="bg-orb bg-orb-3" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">16 / TROUBLESHOOTING</span>
+            <h2 class="section-title">Common Issues<br><span style="color: var(--accent-coral)">& How to Fix Them</span></h2>
+            <p class="section-subtitle">
+                Something not working? Here are the most common problems and their solutions:
+            </p>
+            <div class="troubleshoot-grid">
+                <div class="troubleshoot-item fade-in">
+                    <div class="troubleshoot-error">ModuleNotFoundError: No module named 'mcp'</div>
+                    <p class="troubleshoot-cause"><strong>Cause:</strong> The MCP package isn't installed, or Python can't find it.</p>
+                    <p class="troubleshoot-fix">✅ Run <code>pip install mcp</code> again. If using uv, run <code>uv add mcp</code>. Make sure you're in the right folder!</p>
+                </div>
+                <div class="troubleshoot-item fade-in stagger-1">
+                    <div class="troubleshoot-error">Claude doesn't show the 🔧 tools icon</div>
+                    <p class="troubleshoot-cause"><strong>Cause:</strong> Config file has errors, wrong path, or Claude didn't fully restart.</p>
+                    <p class="troubleshoot-fix">✅ Double-check your JSON syntax (watch for missing commas!). Verify the path is correct. Fully quit Claude (not just close window) and reopen.</p>
+                </div>
+                <div class="troubleshoot-item fade-in stagger-2">
+                    <div class="troubleshoot-error">Server shows but Claude won't use the tools</div>
+                    <p class="troubleshoot-cause"><strong>Cause:</strong> Claude decides when to use tools based on your question. Or there's a silent error.</p>
+                    <p class="troubleshoot-fix">✅ Be explicit: "Use the add_numbers tool to calculate 5 + 3". Check Claude's MCP logs (see below).</p>
+                </div>
+                <div class="troubleshoot-item fade-in stagger-3">
+                    <div class="troubleshoot-error">JSON parsing error in config</div>
+                    <p class="troubleshoot-cause"><strong>Cause:</strong> Invalid JSON syntax — usually a missing comma, quote, or bracket.</p>
+                    <p class="troubleshoot-fix">✅ Use a JSON validator like <a href="https://jsonlint.com" target="_blank" style="color: var(--accent-mint);">jsonlint.com</a> to check your config file.</p>
+                </div>
+            </div>
+            <div class="info-box fade-in stagger-4">
+                <span style="font-size: 1.25rem;">📋</span>
+                <div class="info-content">
+                    <strong>Check the logs:</strong> Claude Desktop keeps logs that show MCP errors. On Mac: <code>~/Library/Logs/Claude/</code>. On Windows: <code>%APPDATA%\Claude\logs\</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 18: Code Changes -->
+    <section class="slide" id="slide-17">
+        <div class="bg-orb bg-orb-1" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">17 / IMPORTANT</span>
+            <h2 class="section-title">When You<br><span style="color: var(--accent-mint)">Change Your Code</span></h2>
+            <p class="section-subtitle">
+                This is crucial! Here's what happens when you edit your server.py:
+            </p>
+            <div class="card-grid">
+                <div class="card fade-in" style="background: rgba(255, 107, 107, 0.08); border-color: rgba(255, 107, 107, 0.2);">
+                    <div class="card-icon coral">🔄</div>
+                    <h3 class="card-title">You MUST Restart Claude</h3>
+                    <p class="card-desc">Every time you change server.py, you need to completely quit and reopen Claude Desktop. MCP servers are loaded once at startup.</p>
+                </div>
+                <div class="card fade-in stagger-1" style="background: rgba(78, 205, 196, 0.08); border-color: rgba(78, 205, 196, 0.2);">
+                    <div class="card-icon mint">💾</div>
+                    <h3 class="card-title">Save Your File First</h3>
+                    <p class="card-desc">Always save (Ctrl/⌘ + S) before restarting Claude. Unsaved changes won't be picked up!</p>
+                </div>
+                <div class="card fade-in stagger-2" style="background: rgba(255, 217, 61, 0.08); border-color: rgba(255, 217, 61, 0.2);">
+                    <div class="card-icon gold">🧪</div>
+                    <h3 class="card-title">Test with mcp dev First</h3>
+                    <p class="card-desc">Use <code>mcp dev server.py</code> to quickly test changes without restarting Claude every time.</p>
+                </div>
+            </div>
+            <div class="instruction-card fade-in stagger-3" style="margin-top: 2rem;">
+                <div class="instruction-header">
+                    <div class="instruction-number">📝</div>
+                    <div class="instruction-title">The Development Workflow</div>
+                </div>
+                <div class="flow-container" style="margin: 1rem 0;">
+                    <div class="flow-box">
+                        <span>✏️</span>
+                        <strong>Edit Code</strong>
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box">
+                        <span>💾</span>
+                        <strong>Save File</strong>
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box server">
+                        <span>🧪</span>
+                        <strong>Test with mcp dev</strong>
+                    </div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box highlight">
+                        <span>🔄</span>
+                        <strong>Restart Claude</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 19: Real API Example -->
+    <section class="slide" id="slide-18">
+        <div class="bg-orb bg-orb-2" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">18 / REAL WORLD EXAMPLE</span>
+            <h2 class="section-title">Let's Build a<br><span style="color: var(--accent-gold)">Weather Tool</span></h2>
+            <p class="section-subtitle">
+                Here's a more practical example that calls a real weather API:
+            </p>
+            <div class="code-container fade-in">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <div class="code-dot red"></div>
+                        <div class="code-dot yellow"></div>
+                        <div class="code-dot green"></div>
+                    </div>
+                    <span class="code-filename">weather_server.py</span>
+                    <button class="code-copy" onclick="copyCode(this)">Copy All</button>
+                </div>
+                <div class="code-block">
+<span class="keyword">import</span> httpx
+<span class="keyword">from</span> mcp.server.fastmcp <span class="keyword">import</span> FastMCP
+
+<span class="variable">mcp</span> = FastMCP(<span class="string">"Weather Server"</span>)
+
+<span class="keyword">@mcp.tool</span>()
+<span class="keyword">async def</span> <span class="function">get_weather</span>(city: <span class="variable">str</span>) -> <span class="variable">str</span>:
+    <span class="string">"""
+    Get current weather for a city.
+    
+    Args:
+        city: Name of the city (e.g., "London", "New York", "Tokyo")
+    
+    Returns:
+        Current weather conditions and temperature
+    """</span>
+    <span class="comment"># Using wttr.in - a free weather API (no key needed!)</span>
+    <span class="keyword">async with</span> httpx.AsyncClient() <span class="keyword">as</span> client:
+        response = <span class="keyword">await</span> client.get(
+            <span class="string">f"https://wttr.in/{city}?format=j1"</span>,
+            timeout=<span class="number">10.0</span>
+        )
+        data = response.json()
+        
+        current = data[<span class="string">"current_condition"</span>][<span class="number">0</span>]
+        temp_c = current[<span class="string">"temp_C"</span>]
+        temp_f = current[<span class="string">"temp_F"</span>]
+        desc = current[<span class="string">"weatherDesc"</span>][<span class="number">0</span>][<span class="string">"value"</span>]
+        humidity = current[<span class="string">"humidity"</span>]
+        
+        <span class="keyword">return</span> <span class="string">f"Weather in {city}: {desc}, {temp_c}°C ({temp_f}°F), Humidity: {humidity}%"</span>
+                </div>
+            </div>
+            <div class="tip-box fade-in stagger-1">
+                <span class="tip-icon">📦</span>
+                <div class="tip-content">
+                    <strong>Don't forget:</strong> Install httpx first with <code>pip install httpx</code> or <code>uv add httpx</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 20: Security Considerations -->
+    <section class="slide" id="slide-19">
+        <div class="bg-orb bg-orb-3" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">19 / SECURITY</span>
+            <h2 class="section-title">Important<br><span style="color: var(--accent-lavender)">Security Notes</span></h2>
+            <p class="section-subtitle">
+                MCP servers are powerful — they run code on your computer. Keep these things in mind:
+            </p>
+            <div class="card-grid">
+                <div class="card fade-in" style="background: rgba(162, 155, 254, 0.08); border-color: rgba(162, 155, 254, 0.2);">
+                    <div class="card-icon lavender">🔐</div>
+                    <h3 class="card-title">MCP Has System Access</h3>
+                    <p class="card-desc">Your MCP server runs with your user permissions. It can read files, make network requests, and execute code. Be careful what you build!</p>
+                </div>
+                <div class="card fade-in stagger-1" style="background: rgba(255, 107, 107, 0.08); border-color: rgba(255, 107, 107, 0.2);">
+                    <div class="card-icon coral">⚠️</div>
+                    <h3 class="card-title">Don't Install Unknown MCPs</h3>
+                    <p class="card-desc">Only install MCP servers from sources you trust. A malicious MCP could access your files or credentials.</p>
+                </div>
+                <div class="card fade-in stagger-2" style="background: rgba(255, 217, 61, 0.08); border-color: rgba(255, 217, 61, 0.2);">
+                    <div class="card-icon gold">🔑</div>
+                    <h3 class="card-title">Protect API Keys</h3>
+                    <p class="card-desc">Never hardcode API keys in your server code. Use environment variables instead. Don't share your config file publicly!</p>
+                </div>
+                <div class="card fade-in stagger-3" style="background: rgba(0, 184, 148, 0.08); border-color: rgba(0, 184, 148, 0.2);">
+                    <div class="card-icon green">✅</div>
+                    <h3 class="card-title">Review Before Running</h3>
+                    <p class="card-desc">Always read the code of any MCP server before installing it. If you don't understand it, don't run it.</p>
+                </div>
+            </div>
+            <div class="security-box fade-in stagger-4">
+                <span style="font-size: 1.25rem;">🛡️</span>
+                <div class="security-content">
+                    <strong>Best Practice:</strong> Start with simple, local-only tools (like our calculator). Only add network access or file system access when you really need it and understand the implications.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 21: FAQ -->
+    <section class="slide" id="slide-20">
+        <div class="bg-orb bg-orb-1" style="opacity: 0.2;"></div>
+        <div class="bg-grid"></div>
+        <div class="slide-content">
+            <span class="section-number">20 / FAQ</span>
+            <h2 class="section-title">Frequently Asked<br><span style="color: var(--accent-mint)">Questions</span></h2>
+            <div class="faq-item fade-in" onclick="this.classList.toggle('open')">
+                <div class="faq-question">Can I use JavaScript/TypeScript instead of Python?</div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <strong>Yes!</strong> MCP has official SDKs for both Python and TypeScript. The TypeScript SDK is actually very popular. Install it with <code>npm install @modelcontextprotocol/sdk</code>. The concepts are identical — just different syntax.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item fade-in stagger-1" onclick="this.classList.toggle('open')">
+                <div class="faq-question">Can I run multiple MCP servers at once?</div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <strong>Absolutely!</strong> Just add more entries to your <code>mcpServers</code> object in the config file. Each server gets its own name and command. Claude will see all the tools from all connected servers.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item fade-in stagger-2" onclick="this.classList.toggle('open')">
+                <div class="faq-question">Why isn't Claude using my tool?</div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Claude decides when to use tools based on your question. Tips: <strong>1)</strong> Write clear docstrings that explain when the tool is useful. <strong>2)</strong> Be explicit in your prompt: "Use the weather tool to check London's weather". <strong>3)</strong> Check if the server is actually connected (look for the 🔧 icon).
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item fade-in stagger-3" onclick="this.classList.toggle('open')">
+                <div class="faq-question">Can I use MCP with other AI models?</div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        MCP is an open protocol, so theoretically any AI can support it. Currently, <strong>Claude Desktop</strong> has the best support. Some other apps are starting to add MCP support too. Check <a href="https://modelcontextprotocol.io" style="color: var(--accent-mint);">modelcontextprotocol.io</a> for the latest.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item fade-in stagger-4" onclick="this.classList.toggle('open')">
+                <div class="faq-question">How is this different from function calling / tool use?</div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        MCP is built <em>on top of</em> tool use. The difference: regular tool use requires you to define tools in each API call. MCP provides a <strong>standardized way</strong> to discover, connect, and manage tools across different applications. Think of MCP as "tool use + a standard protocol + discoverability".
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 22: What's Next -->
+    <section class="slide" id="slide-21">
         <div class="bg-orb bg-orb-1"></div>
         <div class="bg-orb bg-orb-2"></div>
         <div class="bg-grid"></div>
         <div class="slide-content" style="text-align: center;">
-            <span class="section-number">12 / WHAT'S NEXT</span>
+            <span class="section-number">21 / WHAT'S NEXT</span>
             <h2 class="section-title">Keep Building<br><span class="gradient">Amazing Things!</span></h2>
             <p class="section-subtitle" style="margin: 0 auto 2rem;">
                 You now understand the fundamentals. Here's where to learn more:
@@ -1661,12 +2481,12 @@ pip3 install mcp
                         <strong style="font-size: 0.9rem;">Send Slack Messages</strong>
                     </div>
                     <div class="card" style="padding: 1.25rem 1.75rem; display: inline-flex; flex-direction: column; align-items: center;">
-                        <span style="font-size: 1.75rem; margin-bottom: 0.4rem;">🌤️</span>
-                        <strong style="font-size: 0.9rem;">Weather API</strong>
-                    </div>
-                    <div class="card" style="padding: 1.25rem 1.75rem; display: inline-flex; flex-direction: column; align-items: center;">
                         <span style="font-size: 1.75rem; margin-bottom: 0.4rem;">📝</span>
                         <strong style="font-size: 0.9rem;">Notion Integration</strong>
+                    </div>
+                    <div class="card" style="padding: 1.25rem 1.75rem; display: inline-flex; flex-direction: column; align-items: center;">
+                        <span style="font-size: 1.75rem; margin-bottom: 0.4rem;">📧</span>
+                        <strong style="font-size: 0.9rem;">Email Automation</strong>
                     </div>
                 </div>
             </div>
